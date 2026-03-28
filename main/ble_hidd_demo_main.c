@@ -51,7 +51,7 @@
  * if you got `GATT_INSUF_ENCRYPTION` error, please ignore.
  */
 
-#define TAG "HID_DEMO"
+#define TAG "Bluetooth RFID"
 
 
 static uint16_t hid_conn_id = 0;
@@ -273,7 +273,8 @@ static void hidd_event_callback(esp_hidd_cb_event_t event, esp_hidd_cb_param_t *
         case ESP_HIDD_EVENT_BLE_DISCONNECT: {
             sec_conn = false;
             ESP_LOGI(TAG, "ESP_HIDD_EVENT_BLE_DISCONNECT");
-            // esp_ble_gap_start_advertising(&hidd_adv_params);
+		    vTaskDelay(pdMS_TO_TICKS(8000));
+            esp_ble_gap_start_advertising(&hidd_adv_params);
             break;
         }
         case ESP_HIDD_EVENT_BLE_VENDOR_REPORT_WRITE_EVT: {
@@ -386,7 +387,7 @@ void app_main(void)
     and the init key means which key you can distribute to the slave. */
     esp_ble_gap_set_security_param(ESP_BLE_SM_SET_INIT_KEY, &init_key, sizeof(uint8_t));
     esp_ble_gap_set_security_param(ESP_BLE_SM_SET_RSP_KEY, &rsp_key, sizeof(uint8_t));
-    vTaskDelay(pdMS_TO_TICKS(5000));
+    vTaskDelay(pdMS_TO_TICKS(10000));
     rc522_spi_create(&driver_conf, &rfid_driver);
     rc522_driver_install(rfid_driver);
     rc522_config_t rfid_config = {.driver = rfid_driver};

@@ -106,7 +106,7 @@ void esp_hidd_send_keyboard_value(uint16_t conn_id, key_mask_t special_key_mask,
 
     uint8_t buffer[HID_KEYBOARD_IN_RPT_LEN] = {0};
 
-    buffer[0] = special_key_mask;
+    // buffer[0] = special_key_mask;
 
     for (int i = 0; i < num_key; i++) {
         buffer[i+2] = keyboard_cmd[i];

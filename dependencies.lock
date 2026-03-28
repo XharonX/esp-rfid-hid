@@ -1,0 +1,17 @@
+dependencies:
+  idf:
+    source:
+      type: idf
+    version: 5.5.2
+  rc522:
+    dependencies: []
+    source:
+      path: /home/htetmyat/ble_hid_device_demo/components/rc522
+      type: local
+    version: 3.4.3
+direct_dependencies:
+- abobija/rc522
+- idf
+manifest_hash: cb330fe1a5060d4cde0c2c9d45175a3de65e9af0a03e38b04cfdcf9053824ea7
+target: esp32
+version: 2.0.0
